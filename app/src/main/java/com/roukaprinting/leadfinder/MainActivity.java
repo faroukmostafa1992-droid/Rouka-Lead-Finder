@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
     void analyze(String raw) {
         if(raw.trim().isEmpty()){toast("الصق التعليقات أولاً");return;}
         String src=sourceUrl.getText().toString().trim();
-        String[] lines=raw.split("\\r?\\n");
+        String[] lines=raw.split("\\r?\n");
         int added=0;
         for(String line:lines) {
             String s=toWesternDigits(line.trim()); if(s.isEmpty()) continue;
@@ -182,17 +182,17 @@ public class MainActivity extends Activity {
         StringBuilder b=new StringBuilder();
         for(int i=0;i<leads.size();i++){
             Lead l=leads.get(i);
-            b.append("\\n").append(i+1).append(") ").append(l.name).append("\\n📞 ").append(l.phone)
-             .append("\\nالنشاط: ").append(l.activity).append("\\nالسبب: ").append(l.reason)
-             .append("\\nالشركة: ").append(l.company).append("\\nالتعليق: ").append(l.comment).append("\\n");
+            b.append("\n").append(i+1).append(") ").append(l.name).append("\n📞 ").append(l.phone)
+             .append("\nالنشاط: ").append(l.activity).append("\nالسبب: ").append(l.reason)
+             .append("\nالشركة: ").append(l.company).append("\nالتعليق: ").append(l.comment).append("\n");
         }
         leadsView.setText(b.toString());
     }
-    String esc(String x){return "\""+(x==null?"":x.replace("\"","\\""))+"\"";}
+    String esc(String x){return "\""+(x==null?"":x.replace("\"","\"\""))+"\"";}
     String toCsv(){
-        StringBuilder b=new StringBuilder("\uFEFFالاسم,الهاتف,الشركة,النشاط,سبب الاهتمام,التعليق,رابط المصدر\\n");
+        StringBuilder b=new StringBuilder("\uFEFFالاسم,الهاتف,الشركة,النشاط,سبب الاهتمام,التعليق,رابط المصدر\n");
         for(Lead l:leads)b.append(esc(l.name)).append(",").append(esc(l.phone)).append(",").append(esc(l.company)).append(",")
-            .append(esc(l.activity)).append(",").append(esc(l.reason)).append(",").append(esc(l.comment)).append(",").append(esc(l.source)).append("\\n");
+            .append(esc(l.activity)).append(",").append(esc(l.reason)).append(",").append(esc(l.comment)).append(",").append(esc(l.source)).append("\n");
         return b.toString();
     }
     void exportCsv(){
