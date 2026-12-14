@@ -15,3 +15,6 @@
 يوجد GitHub Actions في `.github/workflows/android-apk.yml` لبناء نسخة Debug تلقائياً عند الدفع إلى الفرع الرئيسي أو تشغيل Workflow يدوياً. الناتج Artifact باسم `Rouka-Lead-Finder-debug-apk`.
 
 هذه نسخة أولية وليست تكاملاً مباشراً مع Facebook.
+
+## Build
+GitHub Actions builds a debug APK on pushes to main/master. Open Actions and download the `Rouka-Lead-Finder-debug-apk` artifact after a successful run.
